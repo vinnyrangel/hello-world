@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "legnar-hello-world"
-version = "0.1.0"
-description = "Hello World em Python (issue LEG-8)"
+version = "0.1.1"
+description = "Hello World em Python com nome e data (issues LEG-8 e LEG-9)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
