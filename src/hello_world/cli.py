@@ -7,7 +7,7 @@ import sys
 from collections.abc import Sequence
 from datetime import date
 
-from hello_world.core import DEFAULT_NAME, greet
+from hello_world.core import DEFAULT_CITY, DEFAULT_NAME, greet
 
 
 def _parse_date(value: str) -> date:
@@ -22,7 +22,7 @@ def _parse_date(value: str) -> date:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hello-world",
-        description="Imprime uma saudação com a data atual.",
+        description="Imprime uma saudação com a data atual e a cidade/estado.",
     )
     parser.add_argument(
         "-n",
@@ -37,6 +37,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=f"Data a exibir em AAAA-MM-DD (padrão: hoje, {date.today().isoformat()}).",
     )
+    parser.add_argument(
+        "-c",
+        "--city",
+        default=DEFAULT_CITY,
+        help=f"Cidade/estado a exibir (padrão: {DEFAULT_CITY}).",
+    )
     return parser
 
 
@@ -44,7 +50,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Executa a CLI e devolve o código de saída."""
     args = build_parser().parse_args(argv)
     name = args.name if args.name.strip() else DEFAULT_NAME
-    print(greet(name, today=args.date))
+    city = args.city if args.city.strip() else DEFAULT_CITY
+    print(greet(name, today=args.date, city=city))
     return 0
 
 
